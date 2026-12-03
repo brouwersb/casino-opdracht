@@ -28,116 +28,109 @@ def salutation(name, gender)
         return f"meneer{name}"
     elif gender in [v, vrouw, female]
         return f"vrouw{lastname}"
-    else return name
-
-print("""Welkom bij Casino de Gouden Driehoek! 
-
-Aangezien dit uw eerste avond is wil ik u vragen om uw persoonsgegevens met ons te delen. 
-Zou u zo vriendelijk willen zijn om de volgende vragen te beantwoorden? 
-Alvast hartelijk dank.""")
-print()
-
-firstname = input("Voornaam : ").strip()
-lastname = input("Achternaam : ").strip()
-birthdate = (input("Geboortedatum (dd-mm-yyyy) : ").strip())
-birth_day, birth_month, birth_year = birthdate.split("-")
-age = current_year - int(birth_year)
-if age < min_age:
-    print("Je mag geen gebruik maken van deze applicatie.")
-    exit(1)
-gender = input("Geslacht (man/vrouw) : ").strip().lower()
-play_budget = float(input("Startbudget in Euro's(€): ").strip())
-print()
-print(f"""Overzicht persoonsgegevens
-Voornaam        {firstname.capitalize()}
-Achternaam      {lastname.capitalize()}
-Geboortedatum   {birthdate.isdigit()}
-Geslacht        {gender.capitalize()}
-Startbudget     {play_budget:.2f}""")
-if gender in ["m", "man"]:
-    aanhef = "meneer"
-elif gender in ["v", "vrouw"]:
-    aanhef = "mevrouw"
-print()
-print(f"""Hartelijk dank {aanhef} {lastname.capitalize()},
-Wij hebben uw gegevens in goede orde ontvangen.
-Graag wil ik u wijze op de vaste kosten van uw bezoek aan onze Casino. """)
-print()
-print("Casino de Gouden Driehoek")
-print("--" * 40)
-print(f"""Welkom {aanhef} {lastname.capitalize()}
-Startbudget     €{play_budget:.2f}
-Vaste kosten    €{fixed_costs:.2f}
-Saldo           €{saldo:.2f}""")
-# naast de vaste kosten moet de klant minimaal 10 euro hebben om te kunnen spelen.
-budget = "U heeft nog genoeg budget voor toegang tot het casino." if saldo >= 10 else "U heeft niet genoeg budget voor toegang tot het casino"
-print(f"{budget}")
-print()
-# We starten hier het Roulette spel.
-round_number = 1
-print("""Welkom bij de Gouden Driehoek Roulette!""")
-while True:
-    print()
-    print("1. Rood")
-    print("2. Zwart")
-    print("3. Even")
-    print("4. Oneven")
-    print("0. Stop")
-    choice = int(input("""Kies uw gok (0 om te stoppen): """))
-    if choice == 0:
-        break
-    if choice < 0 or choice > 4:
-        print("Ongeldige invoer, probeer het opnieuw")
-        continue
-    bet = float(input("hoeveel wilt u inzetten? € "))
-    if bet <= 0:
-        print("Uw inzet moet hoger zijn dan €0.")
-        continue
-    if bet > saldo:
-        print(f"U heeft onvoldoende saldo om verder te spelen. Uw saldo is € {saldo:.2f}")
-        continue
-    # Inzet van saldo afhalen
-    saldo = saldo - bet
-    # Roulette spel
-    spin = (round_number * 7) % 37
-    round_number = round_number + 1
-
-    # Kleur bepalen
-    if spin <= 18:
-        if spin % 2 == 0:
-            color = "zwart"
-        else:
-            color = "rood"
-
-    if spin > 18:
-        if spin % 2== 0:
-            color = "rood"
-        else:
-            color = "zwart"
-    if spin % 2 == 0:
-        odd_even = "even"
     else:
-        odd_even = "oneven"
-    print(f"De bal is gevallen op {color} ({spin}), dat is {odd_even}.")
-    # Winst of verlies?
-    win = False
-    if choice == 1 and color == "rood":
-        win = True
-    elif choice == 2 and color == "zwart":
-        won = True
-    elif choice == 3 and odd_even == "even":
-        won = True
-    elif choice == 4 and odd_even == "oneven":
-        won = True
+        return name
 
-    if win:
-        saldo = saldo + bet * 2
-        print(f"Gefeliciteerd u heeft €{bet:.2f} gewonnen")
-    else :
-        print(f"Helaas u verliest €{bet:.2f} ")
-    print(f"Uw nieuw saldo = € {saldo:.2f}")
-    if saldo <= 0:
-        print("Uw saldo is op.")
-        break
-print()
-print(f"Einde spel. Uw eindsaldo is € {saldo:.2f}")
+def show_welcome_message(startbudget, balance, salutation):
+    fixed_costs = startbudget - balance
+    print()
+    print("Casino de Gouden Driehoek")
+    print("-" * 40)
+    print(f"Welkom {salutation}")
+    print(f"Startbudget     € {startbudget:.2f}")
+    print(f"Vaste kosten    € {fixed_costs:.2f}")
+    print(f"Saldo           € {balance:.2f}")
+    # naast de vaste kosten moet de klant minimaal 10 euro hebben om te kunnen spelen.
+    if balance >= 10:
+        print("U heeft nog genoeg budget voor toegang tot het casino.")
+    else:
+        print("U heeft niet genoeg budget voor toegang tot het casino.")
+
+def show_main_menu():
+    print()
+    print("Casino de Gouden Driehoek - hoofdmenu")
+    print("-" * 40)
+    print("1. Spellen")
+    print("2. Saldo")
+    print("3. Account")
+    print("0. Stop")
+
+
+def show_games_menu():
+    print()
+    print("Casino de Gouden Driehoek - spellen")
+    print("-" * 40)
+    print("1. Fruitmachine")
+    print("2. Roulette")
+    print("0. Terug")
+
+
+def show_balance(balance):
+    print()
+    print("Casino de Gouden Driehoek - saldo")
+    print("-" * 40)
+    print(f"Huidig saldo: € {balance:.2f}")
+
+
+def show_account(name, birthdate, salutation):
+    print()
+    print("Casino de Gouden Driehoek - account")
+    print("-" * 40)
+    print(f"Naam:          {name}")
+    print(f"Aanspreekvorm: {salutation}")
+    print(f"Geboortedatum: {birthdate}")
+    print(f"Leeftijd:      {calculate_age(birthdate)}")
+
+
+def main():
+    print("""Welkom bij Casino de Gouden Driehoek!
+
+Aangezien dit uw eerste avond is wil ik u vragen om uw persoonsgegevens met ons te delen.
+Zou u zo vriendelijk willen zijn om de volgende vragen te beantwoorden?
+Alvast hartelijk dank.""")
+    print()
+    firstname = input("Voornaam : ").strip().capitalize()
+    lastname = input("Achternaam : ").strip().capitalize()
+    birthdate = check_age(input("Geboortedatum (dd-mm-yyyy) : ").strip())
+    gender = input("Geslacht (man/vrouw) : ").strip().lower()
+    startbudget = float(input("Startbudget in Euro's (€): ").strip())
+
+    # vaste kosten casino
+    ticket_price = 10.00
+    obliged_drink = 4.50
+    gamble_tax = 2.00
+    fixed_costs = ticket_price + obliged_drink + gamble_tax
+
+    salutation = determine_salutation(lastname, gender)
+    balance = startbudget - fixed_costs
+    show_welcome_message(startbudget, balance, salutation)
+
+    while True:
+        show_main_menu()
+        choice = input("Kies een optie: ")
+        if choice == "1":
+            while True:
+                show_games_menu()
+                game = input("Kies een spel: ")
+                if game == "1":
+                    balance = play_fruitmachine(balance)
+                elif game == "2":
+                    balance = play_roulette(balance)
+                elif game == "0":
+                    break
+                else:
+                    print("Ongeldige keuze, probeer het opnieuw.")
+        elif choice == "2":
+            show_balance(balance)
+        elif choice == "3":
+            show_account(f"{firstname} {lastname}", birthdate, salutation)
+        elif choice == "0":
+            break
+        else:
+            print("Ongeldige keuze, probeer het opnieuw.")
+
+    print()
+    print(f"Eindsaldo: € {balance:.2f}")
+
+
+main()
