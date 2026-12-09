@@ -1,19 +1,14 @@
-from fruitmachine import fruitmachine
-from roulette import roulette
 
-current_year = 2026
-min_age = 18
-ticket_price = 10.00
-obliged_drink = 4.50
-gamble_tax = 2.00
-fixed_costs = ticket_price + obliged_drink + gamble_tax
-saldo = play_budget - fixed_costs
+from Casino_games.fruitmachine import play_fruitmachine
+from Casino_games.roulette import play_roulette
+
 
 def calculate_age(birthdate):
     birth_day, birth_month, birth_year = birthdate.split("-")
     current_year = 2026
     age = current_year - int(birth_year)
     return age
+
 
 def check_age(birthdate):
     min_age = 18
@@ -23,13 +18,15 @@ def check_age(birthdate):
         exit(1)
     return birthdate
 
-def salutation(name, gender)
-    if gender in[m, man, male]
-        return f"meneer{name}"
-    elif gender in [v, vrouw, female]
-        return f"vrouw{lastname}"
+
+def determine_salutation(name, gender):
+    if gender in ["m", "man"]:
+        return f"meneer {name}"
+    elif gender in ["v", "vrouw"]:
+        return f"mevrouw {name}"
     else:
         return name
+
 
 def show_welcome_message(startbudget, balance, salutation):
     fixed_costs = startbudget - balance
@@ -45,6 +42,7 @@ def show_welcome_message(startbudget, balance, salutation):
         print("U heeft nog genoeg budget voor toegang tot het casino.")
     else:
         print("U heeft niet genoeg budget voor toegang tot het casino.")
+
 
 def show_main_menu():
     print()
